@@ -3,9 +3,9 @@
 import os, json
 from PIL import Image, ImageOps
 
-BASE = '/Users/samuelca/Documents/EMUsoluciones/web_pages/muebleria_duran'
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(BASE, 'media/galeria/fotos_portafolio')
-OUT = os.path.join(BASE, 'img/galeria')
+OUT = os.path.join(BASE, 'public/img/galeria')
 THUMB_W = 640
 FULL_MAX = 1600
 
@@ -44,7 +44,7 @@ for cat in sorted(os.listdir(SRC)):
         items.append({'n': stem, 'w': thumb.size[0], 'h': thumb.size[1]})
     manifest[cat] = items
 
-with open(os.path.join(BASE, 'js/gallery-data.js'), 'w') as f:
+with open(os.path.join(BASE, 'public/js/gallery-data.js'), 'w') as f:
     f.write('const GALLERY_DATA = ' + json.dumps(manifest, ensure_ascii=False) + ';\n')
 
 print(f'src: {tot_src/1e6:.1f} MB  thumbs: {tot_thumb/1e6:.2f} MB  full: {tot_full/1e6:.2f} MB')

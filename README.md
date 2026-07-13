@@ -2,24 +2,25 @@
 
 Sitio web de **Durán**, empresa familiar costarricense con más de 25 años de experiencia en muebles a medida, remodelaciones y restauración de madera. Dirigida por Alejandro Durán.
 
-**Sitio en vivo:** https://emu-soluciones.github.io/muebleria_duran/
-
 ## Stack
 
 - HTML5 + CSS3 + JavaScript vanilla, sin frameworks ni build tools.
 - Tipografía: [Fraunces](https://fonts.google.com/specimen/Fraunces) + [Epilogue](https://fonts.google.com/specimen/Epilogue) (Google Fonts).
-- Hosting: GitHub Pages.
+- Hosting: Cloudflare Workers (assets estáticos, deploy automático al pushear a `main`).
 
 ## Estructura
 
 ```
-├── index.html          Página única (one-page)
-├── css/styles.css      Estilos (mobile-first, tokens CSS)
-├── js/main.js          Nav, reveals, contadores, galería y lightbox
-├── js/gallery-data.js  Manifiesto generado de la galería (dimensiones)
-├── img/                Assets optimizados en WebP
-│   └── galeria/        66 fotos × 2 tamaños (thumb 640px / full 1600px)
-└── media/              Fuentes originales (logos PNG y fotos JPG)
+├── wrangler.jsonc          Config de Cloudflare (sirve public/)
+├── public/                 Sitio servible
+│   ├── index.html          Página única (one-page)
+│   ├── 404.html            Redirección de rutas amigables (/galeria → /#galeria)
+│   ├── css/styles.css      Estilos (mobile-first, tokens CSS)
+│   ├── js/main.js          Nav, reveals, galería y lightbox
+│   ├── js/gallery-data.js  Manifiesto generado de la galería (dimensiones)
+│   └── img/galeria/        66 fotos × 2 tamaños WebP (thumb 640px / full 1600px)
+├── media/                  Fuentes originales (logos PNG y fotos JPG) — no se despliegan
+└── scripts/                Utilidades (optimización de imágenes)
 ```
 
 ## Rendimiento

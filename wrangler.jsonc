@@ -1,0 +1,10 @@
+{
+  // Worker de assets estáticos (sin código): Cloudflare Workers Builds
+  // ejecuta `npx wrangler deploy` y sirve el sitio desde public/.
+  "name": "muebleria-duran",
+  "compatibility_date": "2026-07-12",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

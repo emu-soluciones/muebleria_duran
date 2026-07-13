@@ -37,26 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- Contadores ---------- */
-  const ioNum = new IntersectionObserver(entradas => {
-    entradas.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      const fin = +el.dataset.contar;
-      const sufijo = el.dataset.sufijo || '';
-      const t0 = performance.now();
-      const dur = 1600;
-      const tick = t => {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))) + sufijo;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      ioNum.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('[data-contar]').forEach(el => ioNum.observe(el));
-
   /* ============================================================
      Galería — las fotos de cada categoría se descargan solo
      cuando la persona la elige (o cuando la sección se acerca).

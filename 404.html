@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Durán — Diseño y Espacios en Madera</title>
+  <script>
+    // Rutas amigables en GitHub Pages: /galeria → /#galeria, etc.
+    (function () {
+      var base = location.pathname.split('/')[1] === 'muebleria_duran' ? '/muebleria_duran/' : '/';
+      var seccion = location.pathname.replace(base, '').replace(/\/$/, '').toLowerCase();
+      var validas = ['galeria', 'servicios', 'nosotros', 'proceso', 'contacto'];
+      location.replace(base + (validas.indexOf(seccion) !== -1 ? '#' + seccion : ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirigiendo…</p>
+</body>
+</html>

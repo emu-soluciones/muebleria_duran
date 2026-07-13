@@ -242,56 +242,48 @@ body::before {
   margin: 0 auto;
   padding: 7rem clamp(1.25rem, 4vw, 2.5rem) 6rem;
 }
-.hero__eyebrow {
-  font-size: .8rem;
-  letter-spacing: .32em;
-  text-transform: uppercase;
-  color: var(--oro-claro);
-  margin-bottom: 1.6rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.hero__eyebrow::before { content: ""; width: 42px; height: 1px; background: var(--oro); flex: none; }
 .hero__title {
   font-family: var(--f-display);
   font-weight: 350;
-  font-size: clamp(2.7rem, 7.4vw, 5.6rem);
+  font-size: clamp(2.9rem, 8vw, 6rem);
   line-height: 1.04;
   letter-spacing: -.015em;
-  margin-bottom: 1.8rem;
+  margin-bottom: 2.4rem;
+  color: #fdf9f0;
+  text-shadow:
+    0 1px 3px rgba(15, 9, 5, .65),
+    0 6px 30px rgba(15, 9, 5, .55);
 }
 .hero__line { display: block; }
-.hero__line--italic { font-style: italic; font-weight: 300; color: var(--oro-claro); }
-.hero__sub {
-  max-width: 34rem;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  color: rgba(244, 236, 221, .85);
-  margin-bottom: 2.6rem;
+.hero__line--italic {
+  font-style: italic;
+  font-weight: 300;
+  color: #f2d7a6;
+  text-shadow:
+    0 1px 3px rgba(15, 9, 5, .7),
+    0 6px 30px rgba(15, 9, 5, .6);
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
-.hero__scroll {
+.hero__franja {
   position: absolute;
-  bottom: 2.2rem; left: 50%;
-  transform: translateX(-50%);
+  left: 0; right: 0; bottom: 0;
   z-index: 2;
-  width: 26px; height: 44px;
-  border: 1.5px solid rgba(244, 236, 221, .5);
-  border-radius: 14px;
   display: flex;
-  justify-content: center;
-}
-.hero__scroll span {
-  width: 3px; height: 9px;
-  background: var(--oro);
-  border-radius: 2px;
-  margin-top: 8px;
-  animation: rueda 1.8s ease-in-out infinite;
-}
-@keyframes rueda {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  60% { transform: translateY(14px); opacity: 0; }
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem);
+  border-top: 1px solid rgba(244, 236, 221, .22);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(.95rem, 2.4vw, 1.35rem);
+  letter-spacing: .08em;
+  color: #f7f0e2;
+  text-shadow: 0 1px 3px rgba(15, 9, 5, .7), 0 4px 20px rgba(15, 9, 5, .55);
 }
 
 /* Animación de entrada del hero */
@@ -357,7 +349,7 @@ body::before {
   margin-bottom: 1.2rem;
 }
 .seccion__titulo em { font-style: italic; font-weight: 300; color: var(--bronce); }
-.seccion__intro { color: var(--tinta-suave); max-width: 40rem; }
+.seccion__intro { color: var(--tinta-suave); max-width: 40rem; font-size: 1.18rem; }
 
 /* ============================================================
    Servicios
@@ -397,7 +389,7 @@ body::before {
   font-size: 1.55rem;
   margin-bottom: .6rem;
 }
-.servicio p { color: var(--tinta-suave); font-size: .98rem; }
+.servicio p { color: var(--tinta-suave); font-size: 1.08rem; }
 
 @media (min-width: 760px) {
   .servicios__grid { grid-template-columns: repeat(3, 1fr); gap: 2.4rem; }
@@ -453,7 +445,7 @@ body::before {
 }
 .nosotros__foto img { width: 100%; height: 100%; object-fit: cover; }
 
-.nosotros__texto p { color: rgba(244, 236, 221, .8); margin-bottom: 1.2rem; }
+.nosotros__texto p { color: rgba(244, 236, 221, .85); margin-bottom: 1.2rem; font-size: 1.15rem; }
 .nosotros__texto strong { color: var(--oro-claro); font-weight: 500; }
 
 .nosotros__cita {
@@ -475,29 +467,6 @@ body::before {
   letter-spacing: .08em;
   color: rgba(244, 236, 221, .6);
   margin-top: .8rem;
-}
-
-.nosotros__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  border-top: 1px solid var(--linea-clara);
-  padding-top: 2rem;
-  margin-top: 2.4rem;
-}
-.stat__num {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(2.1rem, 4vw, 3rem);
-  color: var(--oro);
-  display: block;
-  line-height: 1;
-}
-.stat__label {
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: rgba(244, 236, 221, .6);
 }
 
 @media (min-width: 900px) {
@@ -535,7 +504,7 @@ body::before {
   font-size: 1.25rem;
   margin-bottom: .5rem;
 }
-.paso p { color: var(--tinta-suave); font-size: .95rem; }
+.paso p { color: var(--tinta-suave); font-size: 1.05rem; }
 .proceso__cta { margin-top: 3.5rem; text-align: center; }
 
 @media (min-width: 760px) {
@@ -721,6 +690,7 @@ body::before {
 /* ============================================================
    Lightbox
    ============================================================ */
+.lightbox[hidden] { display: none; }
 .lightbox {
   position: fixed;
   inset: 0;

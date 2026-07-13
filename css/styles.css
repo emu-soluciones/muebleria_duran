@@ -651,6 +651,31 @@ body::before {
   text-align: center;
   font-size: .8rem;
   color: rgba(244, 236, 221, .45);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem 1.6rem;
+}
+.pie__credito {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pie__credito a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--oro);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .3s;
+}
+.pie__credito a:hover { color: var(--oro-claro); }
+.pie__credito img {
+  height: 16px;
+  width: auto;
+  opacity: .85;
 }
 
 @media (min-width: 760px) {
